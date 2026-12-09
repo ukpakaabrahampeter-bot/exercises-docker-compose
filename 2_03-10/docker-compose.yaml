@@ -1,0 +1,11 @@
+services:
+  backend:
+    image: ukpaka/backend
+    command: ["./server"]
+    ports:
+     - 8080:8080
+  frontend:
+    image: ukpaka/frontend
+    command: ["serve", "-s", "-l", "5001", "build"]
+    ports:
+     - 5001:5001
