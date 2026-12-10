@@ -1,11 +1,19 @@
 services:
-  backend:
-    image: ukpaka/backend
-    command: ["./server"]
-    ports:
-     - 8080:8080
   frontend:
     image: ukpaka/frontend
     command: ["serve", "-s", "-l", "5001", "build"]
     ports:
-     - 5001:5001
+      - 5001:5001
+  backend:
+    image: ukpaka/backend
+    command: ["./server"]
+    ports:
+      - 8080:8080
+    environment:
+      - REQUEST_ORIGIN=http://localhost:5001
+      - REDIS_HOST=redis
+    depends_on:
+      - redis  
+  redis:
+     image: redis:alpine
+     restart: unless-stopped
